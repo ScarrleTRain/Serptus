@@ -1,5 +1,5 @@
 ﻿using SadConsole.Configuration;
-using Serptus.src.Serptus.App.Scenes;
+using Serptus.App.Scenes;
 
 Settings.WindowTitle = "Serptus";
 

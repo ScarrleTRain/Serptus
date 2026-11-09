@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="Serptus.csproj" />
+  <Project Path="Serptus.Core/Serptus.Core.csproj" Id="ff92ddd2-4e71-442c-91fd-caec19319936" />
+  <Project Path="Serptus.MapGen/Serptus.MapGen.csproj" Id="f3f24632-a1ef-401d-9db8-6dc7b9bb16a2" />
+  <Project Path="src/Serptus.App/Serptus.App.csproj" />
 </Solution>
