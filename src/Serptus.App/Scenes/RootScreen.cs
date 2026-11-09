@@ -1,4 +1,4 @@
-﻿namespace Serptus.Scenes
+﻿namespace Serptus.src.Serptus.App.Scenes
 {
     internal class RootScreen : ScreenObject
     {

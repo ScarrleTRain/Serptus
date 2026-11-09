@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Serptus</RootNamespace>
+	  <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,6 +19,11 @@
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.4.1" />
     <PackageReference Include="SadConsole.Host.MonoGame" Version="10.10.0" />
     <PackageReference Include="SadConsole.Extended" Version="10.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="src\Serptus.MapGen\" />
+    <Folder Include="src\Serptus.Core\" />
   </ItemGroup>
 </Project>
 
