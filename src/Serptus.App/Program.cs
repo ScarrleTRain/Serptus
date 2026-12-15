@@ -8,5 +8,5 @@ Builder
     .SetWindowSizeInCells(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT)
     .SetStartingScreen<RootScreen>()
     .IsStartingScreenFocused(true)
-    .ConfigureFonts(true)
+    .ConfigureFonts("Fonts/Serptus.font")
     .Run();

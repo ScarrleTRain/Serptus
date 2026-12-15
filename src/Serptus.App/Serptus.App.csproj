@@ -31,5 +31,14 @@
     <ProjectReference Include="..\..\Serptus.Core\Serptus.Core.csproj" />
     <ProjectReference Include="..\..\Serptus.MapGen\Serptus.MapGen.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Fonts\Serptus.font">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Fonts\Serptus8x16.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>
 

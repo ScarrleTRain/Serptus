@@ -14,7 +14,7 @@ namespace Serptus.Rendering
 
         private static readonly List<int> WallGlyphSet = new() // Up 0001, Right 0010, Down 0100, Left 1000
         {
-            254,    // ■   none    0000
+            254,    // ■   none    0000 (actually custom glyph)
             186,    // ║   U       0001
             205,    // ═   R       0010
             200,    // ╚   U R     0011
@@ -42,9 +42,9 @@ namespace Serptus.Rendering
         {
             new TerrainAppearance()
             {
-                Foreground = Color.LightGray,
+                Foreground = Color.DarkGray,
                 Background = Color.Black,
-                Glyph = 176,
+                Glyph = 250,
                 Type = TerrainType.CaveFloor
             },
             new TerrainAppearance()
@@ -59,7 +59,7 @@ namespace Serptus.Rendering
             {
                 Foreground = Color.SandyBrown,
                 Background = Color.Black,
-                Glyph = 176,
+                Glyph = 250,
                 Type = TerrainType.WoodFloor
             },
             new TerrainAppearance()
