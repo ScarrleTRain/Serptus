@@ -1,4 +1,7 @@
 ﻿using SadConsole.Input;
+using Serptus.Core.Map;
+using Serptus.Rendering;
+using System.Xml;
 
 namespace Serptus.App.Scenes
 {
@@ -10,17 +13,11 @@ namespace Serptus.App.Scenes
         {
             // Create a surface that's the same size as the screen.
             _map = new ScreenSurface(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5);
-            _map.UseMouse = false;
 
-            ColoredGlyph test = new(
-                Color.AnsiBlack,
-                Color.Red,
-                100,
-                Mirror.None
-            );
+            GameMap mapOfGame = new(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5);
+            mapOfGame.TestMapInit2();
 
-            _map.SetGlyph(0, 0, test.Glyph, test.Foreground, test.Background, test.Mirror);
-
+            MapRenderer.Render(mapOfGame, _map);
 
             // Add _mainSurface as a child object of this one. This object, RootScreen, is a simple object
             // and doesn't display anything itself. Since _mainSurface is going to be a child of it, _mainSurface

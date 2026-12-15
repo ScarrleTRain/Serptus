@@ -7,7 +7,7 @@ namespace Serptus.Rendering
 {
     internal class AppearanceTable
     {
-        public TerrainAppearance GetTerrainAppearance(TerrainType terrainType)
+        public static TerrainAppearance GetTerrainAppearance(TerrainType terrainType)
         {
             return Registry[(int)terrainType];
         }
@@ -38,7 +38,7 @@ namespace Serptus.Rendering
             TerrainType.WoodWall
         };
 
-        private TerrainAppearance[] Registry =
+        private static TerrainAppearance[] Registry =
         {
             new TerrainAppearance()
             {

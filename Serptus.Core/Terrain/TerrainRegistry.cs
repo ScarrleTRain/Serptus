@@ -6,12 +6,12 @@ namespace Serptus.Core.Terrain
 {
     internal class TerrainRegistry
     {
-        public TerrainDefinition GetTerrainDefinition(TerrainType terrainType)
+        public static TerrainDefinition GetTerrainDefinition(TerrainType terrainType)
         {
             return Registry[(int)terrainType];
         }
 
-        private TerrainDefinition[] Registry =
+        private static TerrainDefinition[] Registry =
         {
             new TerrainDefinition()
             {
