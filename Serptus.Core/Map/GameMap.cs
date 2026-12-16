@@ -78,5 +78,15 @@ namespace Serptus.Core.Map
                 SetTile(i, new Tile(randomTerrainType));
             }
         }
+
+        public void TestMapInit3()
+        {
+            int numberOfTerrainTypes = Enum.GetNames<TerrainType>().Length;
+            for (int i = 0; i < Length; i++)
+            {
+                int randomTerrainType = Random.Shared.Next(10) <= 2 ? (Random.Shared.Next(2) * 2) + 1 : Random.Shared.Next(2) * 2;
+                SetTile(i, new Tile(randomTerrainType));
+            }
+        }
     }
 }
