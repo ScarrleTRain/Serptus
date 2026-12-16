@@ -28,8 +28,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Serptus.Core\Serptus.Core.csproj" />
-    <ProjectReference Include="..\..\Serptus.MapGen\Serptus.MapGen.csproj" />
+    <ProjectReference Include="..\Serptus.Core\Serptus.Core.csproj" />
+    <ProjectReference Include="..\Serptus.MapGen\Serptus.MapGen.csproj" />
   </ItemGroup>
 
   <ItemGroup>
