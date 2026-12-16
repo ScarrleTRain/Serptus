@@ -1,29 +1,37 @@
-﻿using SadConsole.Input;
-using Serptus.Core.Map;
+﻿using Serptus.Core.Map;
+using Serptus.MapGen;
 using Serptus.Rendering;
-using System.Xml;
 
 namespace Serptus.App.Scenes
 {
     internal class RootScreen : ScreenObject
     {
         private ScreenSurface _map;
+        private ScreenSurface _status;
 
         public RootScreen()
         {
             // Create a surface that's the same size as the screen.
             _map = new ScreenSurface(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5);
 
-            GameMap mapOfGame = new(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5);
-            mapOfGame.TestMapInit2();
+            MapSettings settings = new(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5, 321857403857);
+            MapGenerator generator = new MapGenerator(settings);
+
+            GameMap mapOfGame = generator.Generate();
 
             MapRenderer.Render(mapOfGame, _map);
+
+            _status = new ScreenSurface(GameSettings.GAME_WIDTH - 2, 5)
+            {
+                Position = new Point(1, GameSettings.GAME_HEIGHT - 5)
+            };
+            _status.Print(0, 0, $"Seed: {settings.Seed}".PadLeft(_status.Surface.Width));
 
             // Add _mainSurface as a child object of this one. This object, RootScreen, is a simple object
             // and doesn't display anything itself. Since _mainSurface is going to be a child of it, _mainSurface
             // will be displayed.
             Children.Add(_map);
-
+            Children.Add(_status);
         }
 
         private void FillBackground()

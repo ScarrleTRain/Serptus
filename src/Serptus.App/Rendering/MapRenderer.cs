@@ -11,17 +11,6 @@ namespace Serptus.Rendering
             {
                 for (int x = 0; x < screen.Width; x++)
                 {
-                    if (x == 0 || x == screen.Width - 1 || y == 0 || y == screen.Height - 1)
-                    {
-                        map.SetTile(x, y, new(TerrainType.WoodWall));
-                    } 
-                } 
-            } 
-
-            for (int y = 0; y < screen.Height; y++)
-            {
-                for (int x = 0; x < screen.Width; x++)
-                {
 
                     Tile currentTile = map.GetTile(x, y);
                     TerrainAppearance currentTerrainAppearance = AppearanceTable.GetTerrainAppearance(currentTile.Type);
