@@ -29,6 +29,13 @@ namespace Serptus.Core.Terrain
             },
             new TerrainDefinition()
             {
+                Name = "Stone Wall",
+                IsWalkable = false,
+                IsTransparent = false,
+                Type = TerrainType.StoneWall
+            },
+            new TerrainDefinition()
+            {
                 Name = "Wooden Floor",
                 IsWalkable = true,
                 IsTransparent = true,

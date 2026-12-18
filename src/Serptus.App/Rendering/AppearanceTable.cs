@@ -49,11 +49,18 @@ namespace Serptus.Rendering
             },
             new TerrainAppearance()
             {
+                Foreground = Color.DarkGray,
+                Background = Color.Black,
+                Glyph = 177,
+                Type = TerrainType.CaveWall
+            },
+            new TerrainAppearance()
+            {
                 Foreground = Color.LightGray,
                 Background = Color.Black,
                 GlyphSet = WallGlyphSet,
                 ConnectedTileTypes = WallConnectedTileTypes,
-                Type = TerrainType.CaveWall
+                Type = TerrainType.StoneWall
             },
             new TerrainAppearance()
             {

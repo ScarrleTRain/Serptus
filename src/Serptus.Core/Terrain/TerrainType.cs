@@ -8,6 +8,7 @@ namespace Serptus.Core.Terrain
     {
         CaveFloor,
         CaveWall,
+        StoneWall,
         WoodFloor,
         WoodWall
     }
