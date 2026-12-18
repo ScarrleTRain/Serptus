@@ -17,6 +17,13 @@ namespace Serptus.Core.Map
             TileMap = new Tile[Length];
         }
 
+        public GameMap(int width, int height, List<TerrainType> inputMap)
+        {
+            Width = width;
+            Height = height;
+            TileMap = inputMap.Select(tt => new Tile(tt)).ToArray();
+        }
+
         /// <summary>
         /// Get Tile as a multi-dimensional array.
         /// </summary>
