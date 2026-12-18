@@ -14,7 +14,10 @@ namespace Serptus.App.Scenes
             // Create a surface that's the same size as the screen.
             _map = new ScreenSurface(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5);
 
-            MapSettings settings = new(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5, 321857403857);
+            Random rng = new();
+            int seed = rng.Next();
+
+            MapSettings settings = new(GameSettings.GAME_WIDTH, GameSettings.GAME_HEIGHT - 5, seed);
             MapGenerator generator = new MapGenerator(settings);
 
             GameMap mapOfGame = generator.Generate();

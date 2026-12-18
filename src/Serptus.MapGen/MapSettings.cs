@@ -6,7 +6,7 @@ namespace Serptus.MapGen
 {
     public class MapSettings
     {
-        public MapSettings(int width, int height, long seed)
+        public MapSettings(int width, int height, int seed)
         {
             Width = width;
             Height = height;
@@ -17,6 +17,6 @@ namespace Serptus.MapGen
 
         public int Width { get; init; }
         public int Height { get; init; }
-        public long Seed { get; init; }
+        public int Seed { get; init; }
     }
 }
