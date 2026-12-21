@@ -3,9 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Serptus.MapGen.Utilities
+namespace Serptus.MapGen
 {
-    internal class GridNeighbours
+    public partial class Utilities
     {
         public static int CountNeighbours(List<TerrainType> map, MapSettings settings, int x, int y, bool typeSpecific = false)
         {
