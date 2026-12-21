@@ -18,5 +18,6 @@ namespace Serptus.MapGen
         public int Width { get; init; }
         public int Height { get; init; }
         public int Seed { get; init; }
+        public int Size => Width * Height;
     }
 }

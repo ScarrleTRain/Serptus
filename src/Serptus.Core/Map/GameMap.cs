@@ -8,13 +8,13 @@ namespace Serptus.Core.Map
         public int Width { get; set; }
         public int Height { get; set; }
         private Tile[] TileMap { get; set; }
-        private int Length => Width * Height;
+        private int Size => Width * Height;
 
         public GameMap(int width, int height)
         {
             Width = width;
             Height = height;
-            TileMap = new Tile[Length];
+            TileMap = new Tile[Size];
         }
 
         public GameMap(int width, int height, List<TerrainType> inputMap)
@@ -69,7 +69,7 @@ namespace Serptus.Core.Map
         public void TestMapInit()
         {
             int numberOfTerrainTypes = Enum.GetNames<TerrainType>().Length;
-            for (int i = 0; i < Length; i++)
+            for (int i = 0; i < Size; i++)
             {
                 int randomTerrainType = Random.Shared.Next(numberOfTerrainTypes);
                 SetTile(i, new Tile(randomTerrainType));
@@ -79,7 +79,7 @@ namespace Serptus.Core.Map
         public void TestMapInit2()
         {
             int numberOfTerrainTypes = Enum.GetNames<TerrainType>().Length;
-            for (int i = 0; i < Length; i++)
+            for (int i = 0; i < Size; i++)
             {
                 int randomTerrainType = Random.Shared.Next(100) <= 20 ? 1 : 0;
                 SetTile(i, new Tile(randomTerrainType));
@@ -89,7 +89,7 @@ namespace Serptus.Core.Map
         public void TestMapInit3()
         {
             int numberOfTerrainTypes = Enum.GetNames<TerrainType>().Length;
-            for (int i = 0; i < Length; i++)
+            for (int i = 0; i < Size; i++)
             {
                 int randomTerrainType = Random.Shared.Next(10) <= 2 ? (Random.Shared.Next(2) * 2) + 1 : Random.Shared.Next(2) * 2;
                 SetTile(i, new Tile(randomTerrainType));

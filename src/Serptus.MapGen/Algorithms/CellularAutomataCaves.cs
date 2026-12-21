@@ -36,7 +36,7 @@ namespace Serptus.MapGen.Algorithms
 
         private byte[] Step(byte[] current, int survivalLimit, int birthLimit)
         {
-            byte[] next = new byte[Settings.Width * Settings.Height];
+            byte[] next = new byte[Settings.Size];
             byte wall = 1;
             byte floor = 0;
 
@@ -65,7 +65,7 @@ namespace Serptus.MapGen.Algorithms
         {
             byte wall = 1;
             byte floor = 0;
-            byte[] map = new byte[Settings.Width * Settings.Height];
+            byte[] map = new byte[Settings.Size];
 
             for (int y = 0; y < Settings.Height; y++)
             {
