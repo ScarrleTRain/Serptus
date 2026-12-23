@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Serptus.Core.Terrain
 {
-    internal class TerrainRegistry
+    public class TerrainRegistry
     {
         public static TerrainDefinition GetTerrainDefinition(TerrainType terrainType)
         {
