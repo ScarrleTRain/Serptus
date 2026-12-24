@@ -1,0 +1,433 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Serptus Terrain",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "walkable",
+          "transparent",
+          "wall"
+        ]
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appearance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "glyph": {
+              "$ref": "#/$defs/glyph"
+            },
+            "glyphSet": {
+              "type": "string",
+              "description": "Name of a shared 16-glyph autotile set, e.g. box_double."
+            },
+            "connectsTo": {
+              "type": "string",
+              "description": "Tag this autotile joins to."
+            },
+            "foreground": {
+              "$ref": "#/$defs/color",
+              "default": "White"
+            },
+            "background": {
+              "$ref": "#/$defs/color",
+              "default": "Black"
+            },
+            "mirror": {
+              "$ref": "#/$defs/mirror"
+            },
+            "decorators": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "glyph": {
+                    "$ref": "#/$defs/glyph"
+                  },
+                  "color": {
+                    "$ref": "#/$defs/color"
+                  },
+                  "mirror": {
+                    "$ref": "#/$defs/mirror"
+                  }
+                },
+                "required": [
+                  "glyph",
+                  "color"
+                ]
+              }
+            },
+            "isVisible": {
+              "type": "boolean",
+              "default": true
+            },
+            "effect": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "blink"
+                    },
+                    "speedSeconds": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "outColor": {
+                      "$ref": "#/$defs/color"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "speedSeconds"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "blinkGlyph"
+                    },
+                    "speedSeconds": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "glyph": {
+                      "$ref": "#/$defs/glyph"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "speedSeconds",
+                    "glyph"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "fade"
+                    },
+                    "durationSeconds": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "foregroundStops": {
+                      "$ref": "#/$defs/stops"
+                    },
+                    "backgroundStops": {
+                      "$ref": "#/$defs/stops"
+                    },
+                    "repeat": {
+                      "type": "boolean"
+                    },
+                    "autoReverse": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "durationSeconds"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "recolor"
+                    },
+                    "foreground": {
+                      "$ref": "#/$defs/color"
+                    },
+                    "background": {
+                      "$ref": "#/$defs/color"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "foreground"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "glyph"
+              ]
+            },
+            {
+              "required": [
+                "glyphSet"
+              ]
+            }
+          ],
+          "dependentRequired": {
+            "connectsTo": [
+              "glyphSet"
+            ]
+          }
+        },
+        "flammable": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "burnTurns": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "movement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cost": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "cost"
+          ]
+        }
+      },
+      "required": [
+        "appearance"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "components"
+  ],
+  "$defs": {
+    "glyph": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "mirror": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "color": {
+      "anyOf": [
+        {
+          "enum": [
+            "AliceBlue",
+            "AnsiBlack",
+            "AnsiBlackBright",
+            "AnsiBlue",
+            "AnsiBlueBright",
+            "AnsiCyan",
+            "AnsiCyanBright",
+            "AnsiGreen",
+            "AnsiGreenBright",
+            "AnsiMagenta",
+            "AnsiMagentaBright",
+            "AnsiRed",
+            "AnsiRedBright",
+            "AnsiWhite",
+            "AnsiWhiteBright",
+            "AnsiYellow",
+            "AnsiYellowBright",
+            "AntiqueWhite",
+            "Aqua",
+            "Aquamarine",
+            "Azure",
+            "Beige",
+            "Bisque",
+            "Black",
+            "BlanchedAlmond",
+            "Blue",
+            "BlueViolet",
+            "Brown",
+            "BurlyWood",
+            "CadetBlue",
+            "Chartreuse",
+            "Chocolate",
+            "Coral",
+            "CornflowerBlue",
+            "Cornsilk",
+            "Crimson",
+            "Cyan",
+            "DarkBlue",
+            "DarkCyan",
+            "DarkGoldenrod",
+            "DarkGray",
+            "DarkGreen",
+            "DarkKhaki",
+            "DarkMagenta",
+            "DarkOliveGreen",
+            "DarkOrange",
+            "DarkOrchid",
+            "DarkRed",
+            "DarkSalmon",
+            "DarkSeaGreen",
+            "DarkSlateBlue",
+            "DarkSlateGray",
+            "DarkTurquoise",
+            "DarkViolet",
+            "DeepPink",
+            "DeepSkyBlue",
+            "DimGray",
+            "DodgerBlue",
+            "Firebrick",
+            "FloralWhite",
+            "ForestGreen",
+            "Fuchsia",
+            "Gainsboro",
+            "GhostWhite",
+            "Gold",
+            "Goldenrod",
+            "Gray",
+            "Green",
+            "GreenYellow",
+            "Honeydew",
+            "HotPink",
+            "IndianRed",
+            "Indigo",
+            "Ivory",
+            "Khaki",
+            "Lavender",
+            "LavenderBlush",
+            "LawnGreen",
+            "LemonChiffon",
+            "LightBlue",
+            "LightCoral",
+            "LightCyan",
+            "LightGoldenrodYellow",
+            "LightGray",
+            "LightGreen",
+            "LightPink",
+            "LightSalmon",
+            "LightSeaGreen",
+            "LightSkyBlue",
+            "LightSlateGray",
+            "LightSteelBlue",
+            "LightYellow",
+            "Lime",
+            "LimeGreen",
+            "Linen",
+            "Magenta",
+            "Maroon",
+            "MediumAquamarine",
+            "MediumBlue",
+            "MediumOrchid",
+            "MediumPurple",
+            "MediumSeaGreen",
+            "MediumSlateBlue",
+            "MediumSpringGreen",
+            "MediumTurquoise",
+            "MediumVioletRed",
+            "MidnightBlue",
+            "MintCream",
+            "MistyRose",
+            "Moccasin",
+            "MonoGameOrange",
+            "NavajoWhite",
+            "Navy",
+            "OldLace",
+            "Olive",
+            "OliveDrab",
+            "Orange",
+            "OrangeRed",
+            "Orchid",
+            "PaleGoldenrod",
+            "PaleGreen",
+            "PaleTurquoise",
+            "PaleVioletRed",
+            "PapayaWhip",
+            "PeachPuff",
+            "Peru",
+            "Pink",
+            "Plum",
+            "PowderBlue",
+            "Purple",
+            "Red",
+            "RosyBrown",
+            "RoyalBlue",
+            "SaddleBrown",
+            "Salmon",
+            "SandyBrown",
+            "SeaGreen",
+            "SeaShell",
+            "Sienna",
+            "Silver",
+            "SkyBlue",
+            "SlateBlue",
+            "SlateGray",
+            "Snow",
+            "SpringGreen",
+            "SteelBlue",
+            "Tan",
+            "Teal",
+            "Thistle",
+            "Tomato",
+            "Transparent",
+            "TransparentBlack",
+            "Turquoise",
+            "Violet",
+            "Wheat",
+            "White",
+            "WhiteSmoke",
+            "Yellow",
+            "YellowGreen"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\$[a-z0-9_]+$"
+        }
+      ],
+      "description": "Named colour, #RRGGBB, #RRGGBBAA, or $palette_name."
+    },
+    "stops": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/color"
+      }
+    }
+  }
+}

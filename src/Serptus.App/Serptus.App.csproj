@@ -40,5 +40,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties assets_4terrain_4cave_3floor_1json__JsonSchema="..\Schemas\terrain.schema.json" /></VisualStudio></ProjectExtensions>
 </Project>
 
